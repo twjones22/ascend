@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCEND – Daily execution. Long-term progress.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="sidebar" aria-label="Main">
+  <div class="logo">ASCEND</div>
+  <button class="nav active" data-view="dashboard">Dashboard</button>
+  <button class="nav" data-view="analytics">Analytics</button>
+  <button class="nav" data-view="learning">Learning</button>
+  <button class="nav" data-view="history">History</button>
+  <button class="nav" data-view="settings">Settings</button>
+</nav>
+
+<main>
+  <section id="view-dashboard" class="view active">
+    <header class="hello">
+      <h1 id="greeting">Good morning.</h1>
+      <p id="dateLine" class="muted"></p>
+    </header>
+    <div class="grid">
+      <div class="col">
+        <div class="panel progress">
+          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="track"/>
+            <circle cx="60" cy="60" r="52" class="fill" id="ringFill"/>
+          </svg>
+          <div>
+            <div class="big" id="pct">0%</div>
+            <div class="muted" id="pctText">0 of 0 goals completed</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row"><h2>Today's priorities</h2><span class="muted" id="count">0/5</span></div>
+          <ul id="goalList" class="goals"></ul>
+          <form id="goalForm" class="addform">
+            <input id="gTitle" placeholder="What matters most today?" maxlength="80" required aria-label="Goal">
+            <select id="gCat" aria-label="Category"><option>School</option><option>Fitness</option><option>Personal</option><option>Career</option></select>
+            <select id="gPri" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+            <input id="gTime" type="time" aria-label="Target time">
+            <button class="btn" id="addBtn">Add goal</button>
+          </form>
+          <p class="muted small" id="limitMsg" hidden>Five goals is the limit. Finish or remove one to make room.</p>
+        </div>
+      </div>
+      <aside class="col">
+        <div class="panel"><h2>Your numbers</h2><div class="stats" id="stats"></div></div>
+        <div class="panel"><h2>Recommended for you</h2><div id="recsMini"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-analytics" class="view">
+    <h1>Analytics</h1>
+    <div class="panel"><h2>Last 7 days</h2><div class="bars" id="bars"></div></div>
+    <div class="panel"><h2>Weekly report</h2><p id="report"></p></div>
+  </section>
+
+  <section id="view-learning" class="view">
+    <h1>Learning hub</h1>
+    <p class="muted">Picked from the goals you set today.</p>
+    <div id="recsFull"></div>
+  </section>
+
+  <section id="view-history" class="view">
+    <h1>History</h1>
+    <div id="historyList"></div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <h1>Settings</h1>
+    <div class="panel">
+      <h2>Your data</h2>
+      <p class="muted">Everything is stored in this browser only.</p>
+      <button class="btn danger" id="resetBtn">Delete all data</button>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
